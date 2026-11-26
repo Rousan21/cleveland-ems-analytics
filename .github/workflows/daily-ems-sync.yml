@@ -11,10 +11,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ems-database-import
+  group: ems-pages-production
   cancel-in-progress: false
 jobs:
   update-database:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     defaults:
@@ -24,6 +25,8 @@ jobs:
       EMS_DATABASE_URL: ${{ secrets.EMS_DATABASE_URL }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
